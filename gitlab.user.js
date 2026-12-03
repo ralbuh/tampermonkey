@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         gitlab utilities
 // @namespace    https://gitlab.bol.io/-/snippets/450
-// @version      1.6.0
+// @version      1.6.1
 // @downloadURL  https://github.com/ralbuh/tampermonkey/raw/refs/heads/master/gitlab.user.js
 // @updateURL    https://github.com/ralbuh/tampermonkey/raw/refs/heads/master/gitlab.user.js
 // @description  Add merge/approve/change description for all merge requests and delete all stale branches older then a year options/buttons
@@ -127,26 +127,26 @@ const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
     'use strict';
 
     const mergeAllButton = `
-        <div class="gl-ml-3">
-            <a class="btn gl-button btn-confirm merge-all-btn">Merge All</a>
-        </div>
+        <span class="gl-ml-3">
+            <button type="button" class="btn gl-button btn-md btn-confirm merge-all-btn"><span class="gl-button-text">Merge All</span></button>
+        </span>
     `;
     const approveAllButton = `
-        <div class="gl-ml-3">
-            <a class="btn gl-button btn-confirm approve-all-btn">Approve All</a>
-        </div>
+        <span class="gl-ml-3">
+            <button type="button" class="btn gl-button btn-md btn-confirm approve-all-btn"><span class="gl-button-text">Approve All</span></button>
+        </span>
     `;
     const updateAllButton = `
-        <div class="gl-ml-3">
-            <a class="btn gl-button btn-confirm update-all-btn">Update description for all</a>
-        </div>
+        <span class="gl-ml-3">
+            <button type="button" class="btn gl-button btn-md btn-confirm update-all-btn"><span class="gl-button-text">Update description for all</span></button>
+        </span>
     `;
 
     if (window.location.pathname.includes('/-/branches/stale')) {
         const deleteStaleBranchesButton = `
-            <div class="gl-ml-3">
-                <a class="btn gl-button btn-danger delete-stale-branches-btn">Delete stale branches</a>
-            </div>
+            <span class="gl-ml-3">
+                <button type="button" class="btn gl-button btn-md btn-danger delete-stale-branches-btn"><span class="gl-button-text">Delete stale branches</span></button>
+            </span>
         `;
 
         document.querySelector('.gl-search-box-by-click').insertAdjacentHTML("afterend", deleteStaleBranchesButton);
